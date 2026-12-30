@@ -22,6 +22,7 @@ use tokio::sync::Mutex;
     aliases = ["terms", "t"],
     syntax = ["<a> <b> <expression>"],
     examples = ["1 5 3n+4", "2 12 2^n"],
+    parent = super::Sequence,
 )]
 pub struct Terms;
 
@@ -83,7 +84,7 @@ impl Command for Terms {
                         Ok(val) => match val.coerce_number() {
                             Value::Integer(i) => i.to_f64(),
                             Value::Float(f) => f.to_f64(),
-                            _ => return Err(Error::String("**The expression did not evaluate to a number.** Please ensure that the expression results in a numeric value for all values of `n` in the specified range.".to_string())),
+                            _ => return Err(Error::String(format!("**The expression did not evaluate to a number (at `n = {n}`).** Please ensure that the expression results in a numeric value for all values of `n = {a}` to `n = {b}`."))),
                         },
                         Err(err) => return Err(Error::Cas(source, err)),
                     };

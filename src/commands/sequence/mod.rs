@@ -1,4 +1,5 @@
 // pub mod make_arithmetic;
+pub mod formula;
 pub mod sum;
 pub mod terms;
 // pub mod toformula;
@@ -98,7 +99,7 @@ impl TableKind for Factor {
 /// Predicts the next number in an nth-order (arithmetic, quadratic, cubic, etc.) or geometric
 /// sequence, given some terms of the sequence.
 ///
-/// There are extra commands for working with sequences. See the `Children commands` section above.
+/// There are extra commands for working with sequences. See the `Children commands` section below.
 #[derive(Clone, Info)]
 #[info(
     category = "Calculate",
@@ -106,6 +107,7 @@ impl TableKind for Factor {
     syntax = ["<term> <term> ..."],
     examples = ["1 3 6 10 15"],
     children = [
+        formula::Formula,
         // make_arithmetic::MakeArithmetic,
         sum::Sum,
         terms::Terms,
