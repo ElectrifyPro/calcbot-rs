@@ -150,6 +150,8 @@ impl Parse for CommandInfo {
         let mut description = String::new();
         let mut info_args = InfoArgs::default();
 
+        let mut bullet_group = false;
+
         for attr in &attributes {
             let attr_name = attr.path().get_ident().unwrap();
             let ident = attr_name.to_string();
@@ -166,7 +168,15 @@ impl Parse for CommandInfo {
                     };
                     let string = expr.value();
                     if string.is_empty() {
+                        bullet_group = false;
                         description.push_str("\n\n");
+                    } else if string.trim().starts_with('-') {
+                        if bullet_group {
+                            // keep bullets on separate but adjacent lines
+                            description.push('\n');
+                        }
+                        description.push_str(&string);
+                        bullet_group = true;
                     } else {
                         description.push_str(&string);
                     }
